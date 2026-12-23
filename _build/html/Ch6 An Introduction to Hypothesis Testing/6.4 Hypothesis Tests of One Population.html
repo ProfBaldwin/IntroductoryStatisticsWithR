@@ -392,8 +392,10 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-6-4-3">Example 6.4.3</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-6-4-3">Example 6.4.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hypothesis-tests">Hypothesis Tests</a><ul class="nav section-nav flex-column">
@@ -498,7 +500,7 @@ H_a:\ \mu &lt; 5
 <a class="reference internal image-reference" href="../_images/left_tailed.png"><img alt="The sampling distribution. A value is labeled &quot;point estimate&quot;. The region left of the point estimate is shaded and labeled &quot;p-value&quot;." src="../_images/left_tailed.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 6.4.1 </span><span class="caption-text">The sampling distribution of the population in this example is shown illustrates a left-tailed test. In a left-tailed test, the <span class="math notranslate nohighlight">\(p\)</span>-value is the probability to the left of the point estimate.</span><a class="headerlink" href="#left-tailed" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 6.4.1 </span><span class="caption-text">The sampling distribution of the population in this example is shown and illustrates a left-tailed test. In a left-tailed test, the <span class="math notranslate nohighlight">\(p\)</span>-value is the probability to the left of the point estimate.</span><a class="headerlink" href="#left-tailed" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -533,10 +535,9 @@ H_a:&amp;\ p &gt; 0.2
 H_0:&amp;\ p = 0.7 \\
 H_a:&amp;\ p \neq 0.7
 \end{align*}\]</div>
-</section>
 <section id="id2">
-<h3>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
-<p>The alternative hypothesis is this test uses a “not-equal” symbol. Therefore, we would perform a two-tailed test to find the <span class="math notranslate nohighlight">\(p\)</span>-value.</p>
+<h4>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<p>The alternative hypothesis in this test uses a “not-equal” symbol. Therefore, we would perform a two-tailed test to find the <span class="math notranslate nohighlight">\(p\)</span>-value.</p>
 <figure class="align-default" id="two-tailed">
 <a class="reference internal image-reference" href="../_images/two_tailed.png"><img alt="The sampling distribution. A value is labeled &quot;point estimate&quot;. The region right of the point estimate is shaded and labeled &quot;half p-value&quot;. The mirror region in the left tail of the distribution is also shaded and labeled &quot;half p-value&quot;." src="../_images/two_tailed.png" style="width: 100%;" />
 </a>
@@ -544,6 +545,7 @@ H_a:&amp;\ p \neq 0.7
 <p><span class="caption-number">Fig. 6.4.3 </span><span class="caption-text">The sampling distribution of the population in this example is shown and illustrates a two-tailed test. In a two-tailed test, we first find just half of the <span class="math notranslate nohighlight">\(p\)</span>-value by calculating the probability to the left or right of the point estimate depending on which tail the point estimate is closer to. (In this figure, the point estimate is closer to the right tail, so we would calculate the probability to the right of the point estimate.) Then we double the probability to get the full <span class="math notranslate nohighlight">\(p\)</span>-value. Doubling the probability we initially calculate includes the mirror probability in the opposite tail in the <span class="math notranslate nohighlight">\(p\)</span>-value.</span><a class="headerlink" href="#two-tailed" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
+</section>
 </section>
 </section>
 <hr class="docutils" />
@@ -559,7 +561,7 @@ H_a:&amp;\ p \neq 0.7
 <hr class="docutils" />
 <section id="example-6-4-4">
 <h3>Example 6.4.4<a class="headerlink" href="#example-6-4-4" title="Link to this heading">#</a></h3>
-<p>Jeffrey, an eight-year old, established a mean time of <span class="math notranslate nohighlight">\(16.43\)</span> seconds for swimming the <span class="math notranslate nohighlight">\(25\)</span>-yard freestyle with a standard deviation of <span class="math notranslate nohighlight">\(0.8\)</span> seconds. His dad, Frank, thought that Jeffrey could swim the <span class="math notranslate nohighlight">\(25\)</span>-yard freestyle faster using goggles. Frank bought Jeffrey a new pair of expensive goggles and timed Jeffrey as he swam the <span class="math notranslate nohighlight">\(25\)</span>-yard freestyle <span class="math notranslate nohighlight">\(15\)</span> times. He obtained the following swim times (in seconds):</p>
+<p>Jeffrey, an eight-year-old, established a mean time of <span class="math notranslate nohighlight">\(16.43\)</span> seconds for swimming the <span class="math notranslate nohighlight">\(25\)</span>-yard freestyle with a standard deviation of <span class="math notranslate nohighlight">\(0.8\)</span> seconds. His dad, Frank, thought that Jeffrey could swim the <span class="math notranslate nohighlight">\(25\)</span>-yard freestyle faster using goggles. Frank bought Jeffrey a new pair of expensive goggles and timed Jeffrey as he swam the <span class="math notranslate nohighlight">\(25\)</span>-yard freestyle <span class="math notranslate nohighlight">\(15\)</span> times. He obtained the following swim times (in seconds):</p>
 <p>14.96, 15.51, 15.54, 16.14, 15.55, 16.73, 16.4, 16.59, 14.76, 17.6, 17.68, 16.71, 14.87, 15.73, 16.42</p>
 <p>Frank assumes Jeffrey’s swim times are normally distributed. Conduct a hypothesis test at the <span class="math notranslate nohighlight">\(5\%\)</span> significance level to conclude whether or not the goggles helped Jeffrey swim faster.</p>
 <section id="id3">
@@ -681,24 +683,24 @@ H_a:&amp;\ \mu &gt; 275
 <p>We already found in step 2 that the sample mean is <span class="math notranslate nohighlight">\(\bar{x} = 286.1667\)</span>. This is the point estimate of the population mean.</p>
 <p>Since <span class="math notranslate nohighlight">\(H_a\)</span> uses a greater-than symbol, we will perform a right-tailed test. So the <span class="math notranslate nohighlight">\(p\)</span>-value is <span class="math notranslate nohighlight">\(P(\bar{x} \geq 286.1667)\)</span>. To calculate this, we will need the <span class="math notranslate nohighlight">\(t\)</span>-score of <span class="math notranslate nohighlight">\(\bar{x}\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[t = \frac{\bar{x} - \mu}{\frac{s}{\sqrt{n}}} = \frac{286.1667 - 275}{10.2056} = 0.9962. \]</div>
-<p>So <span class="math notranslate nohighlight">\(P(\bar{x} \geq 286.1667) = P(t \geq 0.9962)\)</span>. Let’s use R to find this probability.</p>
+\[t = \frac{\bar{x} - \mu}{\frac{s}{\sqrt{n}}} = \frac{286.1667 - 275}{10.2056} = 1.0942. \]</div>
+<p>So <span class="math notranslate nohighlight">\(P(\bar{x} \geq 286.1667) = P(t \geq 1.0942)\)</span>. Let’s use R to find this probability.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">pt</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.9962</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">29</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">pt</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0942</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">29</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html">0.163696572454292</div></div>
+<div class="output text_html">0.141436366542486</div></div>
 </div>
-<p>Then the <span class="math notranslate nohighlight">\(p\)</span>-value is <span class="math notranslate nohighlight">\(P(\bar{x} \geq 286.1667) = P(t \geq 0.9962) = 0.1637\)</span>. That is, assuming the null hypothesis is true, that the team’s mean lift weight is <span class="math notranslate nohighlight">\(275\)</span> pounds, there is a <span class="math notranslate nohighlight">\(16.37\%\)</span> chance that if we randomly sample <span class="math notranslate nohighlight">\(30\)</span> team members, their mean lift weight would be at least <span class="math notranslate nohighlight">\(286.1667\)</span> pounds.</p>
+<p>Then the <span class="math notranslate nohighlight">\(p\)</span>-value is <span class="math notranslate nohighlight">\(P(\bar{x} \geq 286.1667) = P(t \geq 1.0942) = 0.1414\)</span>. That is, assuming the null hypothesis is true, that the team’s mean lift weight is <span class="math notranslate nohighlight">\(275\)</span> pounds, there is a <span class="math notranslate nohighlight">\(14.14\%\)</span> chance that if we randomly sample <span class="math notranslate nohighlight">\(30\)</span> team members, their mean lift weight would be at least <span class="math notranslate nohighlight">\(286.1667\)</span> pounds.</p>
 </section>
 <section id="id8">
 <h5>Step 4: Draw a conclusion.<a class="headerlink" href="#id8" title="Link to this heading">#</a></h5>
 <p>The level of significance is <span class="math notranslate nohighlight">\(2.5\%\)</span>, so <span class="math notranslate nohighlight">\(\alpha = 0.025\)</span>. Since</p>
 <div class="math notranslate nohighlight">
-\[ p\text{-value} = 0.1637 \geq 0.025 = \alpha, \]</div>
+\[ p\text{-value} = 0.1414 \geq 0.025 = \alpha, \]</div>
 <p>we do not reject the null hypothesis and do not accept the alternative hypothesis.</p>
 <p>The evidence is not strong enough to conclude that the team mean lift weight is greater than <span class="math notranslate nohighlight">\(275\)</span> pounds.</p>
 </section>
@@ -746,7 +748,7 @@ H_a:&amp;\ p \neq 0.50
 <div class="cell_output docutils container">
 <div class="output text_html">0.236594503619779</div></div>
 </div>
-<p>Then the half of the <span class="math notranslate nohighlight">\(p\)</span>-value in the right right tail is <span class="math notranslate nohighlight">\(P(\hat{p} \geq 0.5368) = P(z \geq 0.7173) = 0.2366.\)</span> To find the full <span class="math notranslate nohighlight">\(p\)</span>-value, we need to also include the mirror probability in the left tail, so we double the probability we just calculated:</p>
+<p>Then the half of the <span class="math notranslate nohighlight">\(p\)</span>-value in the right tail is <span class="math notranslate nohighlight">\(P(\hat{p} \geq 0.5368) = P(z \geq 0.7173) = 0.2366.\)</span> To find the full <span class="math notranslate nohighlight">\(p\)</span>-value, we need to also include the mirror probability in the left tail, so we double the probability we just calculated:</p>
 <div class="math notranslate nohighlight">
 \[ p\text{-value} = 2(0.2366) = 0.4732. \]</div>
 <p>So, assuming the null hypothesis that the proportion of first-time brides younger than their grooms is <span class="math notranslate nohighlight">\(50\%\)</span>, there is a <span class="math notranslate nohighlight">\(47.32\%\)</span> chance that a random survey would yield a sample proportion at least as extreme as <span class="math notranslate nohighlight">\(\hat{p} = 0.5368 = 53.68\%\)</span>.</p>
@@ -838,8 +840,10 @@ H_a:&amp;\ p \neq 0.50
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-6-4-3">Example 6.4.3</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-6-4-3">Example 6.4.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hypothesis-tests">Hypothesis Tests</a><ul class="nav section-nav flex-column">

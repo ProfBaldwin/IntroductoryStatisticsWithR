@@ -448,7 +448,7 @@ document.write(`
 <p>We are given that</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-n &amp;= 25 \\
+n &amp;= 45 \\
 CL &amp;= 0.95
 \end{align*}\]</div>
 <section id="step-1-find-the-sample-mean-bar-x-and-the-sample-standard-deviation-s">
@@ -494,12 +494,12 @@ CL &amp;= 0.95
 <p>So <span class="math notranslate nohighlight">\(\alpha/2 = 0.05/2 = 0.025\)</span>. We want to find <span class="math notranslate nohighlight">\(t_{\alpha/2} = t_{0.025}\)</span>, the <span class="math notranslate nohighlight">\(t\)</span>-score with an area of <span class="math notranslate nohighlight">\(0.025\)</span> to its right.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">qt</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">0.025</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">44</span><span class="p">)</span><span class="o">*</span><span class="nf">sd</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">/</span><span class="nf">sqrt</span><span class="p">(</span><span class="m">45</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">qt</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">0.025</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">44</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html">17.2401382726373</div></div>
+<div class="output text_html">2.01536757444376</div></div>
 </div>
 <p>So <span class="math notranslate nohighlight">\(t_{0.025} = 2.01537\)</span>.</p>
 </section>
@@ -569,7 +569,7 @@ CL &amp;= 0.98
 <p>Next, since the area inside the confidence interval is <span class="math notranslate nohighlight">\(CL = 0.98\)</span>, the area outside the confidence interval is</p>
 <div class="math notranslate nohighlight">
 \[ \alpha = 1 - CL = 1 - 0.98 = 0.02. \]</div>
-<p>So the area remaining in each tail of the <span class="math notranslate nohighlight">\(t\)</span>-distribution is <span class="math notranslate nohighlight">\(\alpha/2 = 0.02/2 = 0.01\)</span>. We want to find <span class="math notranslate nohighlight">\(t_{\alpha/2} = t_{0.01}\)</span>, the <span class="math notranslate nohighlight">\(t\)</span>-value with a area of <span class="math notranslate nohighlight">\(0.01\)</span> to its right.</p>
+<p>So the area remaining in each tail of the <span class="math notranslate nohighlight">\(t\)</span>-distribution is <span class="math notranslate nohighlight">\(\alpha/2 = 0.02/2 = 0.01\)</span>. We want to find <span class="math notranslate nohighlight">\(t_{\alpha/2} = t_{0.01}\)</span>, the <span class="math notranslate nohighlight">\(t\)</span>-value with an area of <span class="math notranslate nohighlight">\(0.01\)</span> to its right.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">qt</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">0.01</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">29</span><span class="p">)</span>

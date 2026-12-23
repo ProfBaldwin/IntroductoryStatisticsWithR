@@ -431,7 +431,7 @@ document.write(`
 <section id="percentiles">
 <h2>Percentiles<a class="headerlink" href="#percentiles" title="Link to this heading">#</a></h2>
 <p>A common measure of position is <strong>percentiles</strong>. Percentiles are values that divide ordered data into 100 equally sized groups. To score in the 90th percentile of an exam does not mean, necessarily, that you received 90% on a test. It means that 90% of test scores are the same or less than your score and 10% of the test scores are the same or greater than your test score.</p>
-<p>Percentiles are useful for comparing values. For this reason, universities and colleges use percentiles extensively. One instance in which colleges and universities use percentiles is when SAT results are used to determine a minimum testing score that will be used as an acceptance factor. For example, suppose Duke accepts SAT scores at or above the 75th percentile. This means Duke will only accept students with an SAT scores higher than at least 75% of all SAT scores.</p>
+<p>Percentiles are useful for comparing values. For this reason, universities and colleges use percentiles extensively. One instance in which colleges and universities use percentiles is when SAT results are used to determine a minimum testing score that will be used as an acceptance factor. For example, suppose Duke accepts SAT scores at or above the 75th percentile. This means Duke will only accept students with SAT scores higher than at least 75% of all SAT scores.</p>
 <p>Percentiles are mostly used with very large populations. Therefore, if you were to say that 90% of the test scores are less (and not the same or less) than your score, it would be acceptable because removing one particular data value is not significant in a very large population.</p>
 <p>To calculate percentiles by hand, the data must be ordered from smallest to largest. But we can use R to quickly find percentiles without ordering the data using the <code>quantile</code> function. <strong>Quantiles</strong> are values that divide ordered data into any number of equally-sized groups, so a percentile is a type of <strong>quantile</strong>.</p>
 <p>The syntax for the <code>quantile</code> function is:</p>
@@ -479,7 +479,7 @@ document.write(`
 <li><p>The first quarter consists of the data values less than or equal to <span class="math notranslate nohighlight">\(Q_1\)</span> (the 25th percentile). This quarter contains 25% of the data values.</p></li>
 <li><p>The second quarter consists of the data values between <span class="math notranslate nohighlight">\(Q_1\)</span> (the 25th percentile) and <span class="math notranslate nohighlight">\(Q_2\)</span> (the 50th percentile). This quarter contains 25% of the data values.</p></li>
 <li><p>The third quarter consists of the data values between <span class="math notranslate nohighlight">\(Q_2\)</span> (the 50th percentile) and <span class="math notranslate nohighlight">\(Q_3\)</span> (the 75th percentile). This quarter contains 25% of the data values.</p></li>
-<li><p>The fourth quarter consists of the data values greater than or equal to<span class="math notranslate nohighlight">\(Q_3\)</span> (the 75th percentile). This quarter contains 25% of the data values.</p></li>
+<li><p>The fourth quarter consists of the data values greater than or equal to <span class="math notranslate nohighlight">\(Q_3\)</span> (the 75th percentile). This quarter contains 25% of the data values.</p></li>
 </ul>
 <figure class="align-default" id="quartiles-and-quarters">
 <a class="reference internal image-reference" href="../_images/quartiles_and_quarters.png"><img alt="An illustration of quartiles and quarters for 100 random values." src="../_images/quartiles_and_quarters.png" style="width: 100%;" />
@@ -513,7 +513,7 @@ document.write(`
 <div class="output text_html"><strong>50%:</strong> 7</div></div>
 </div>
 <p>From our R calculation, we see that the median, or the 50th percentile, is 7. This matches the result we obtained from our calculation by hand above. But recall that when we calculated the median by hand, we had to first order the data from smallest to largest. By contrast, we were able to leave the data we plugged into R unordered and let the computer do the hard work.</p>
-<p>We can use the <code>quantile</code> function allows us to quickly and easily find any quartile, not just the median.</p>
+<p>The <code>quantile</code> function allows us to quickly and easily find any quartile, not just the median.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Be careful not to confuse the term <em>qua<strong>r</strong>tile</em> with the term <em>qua<strong>n</strong>tile</em>. <strong>Quart</strong>iles split the data into four <strong>quart</strong>ers, while <strong>quant</strong>iles split the data using more general <strong>quant</strong>ities.</p>

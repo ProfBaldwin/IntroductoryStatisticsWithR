@@ -387,8 +387,8 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-the-confidence-interval">Calculating the Confidence Interval</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-5-2-1">Example 5.2.1</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-find-the-sample-proportion-hat-p">Part 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-find-z-alpha-2">Part 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-find-the-sample-proportion-hat-p">Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-find-z-alpha-2">Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-calculate-the-margin-of-error">Step 3: Calculate the Margin of Error.</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-construct-the-confidence-interval">Step 4: Construct the Confidence Interval.</a></li>
 </ul>
@@ -397,10 +397,10 @@ document.write(`
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-5-2-2">Example 5.2.2</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-find-the-sample-proportion-hat-p">Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-find-z-alpha-2">Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Step 3: Calculate the Margin of Error.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Step 4: Construct the Confidence Interval.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Step 3: Calculate the Margin of Error.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Step 4: Construct the Confidence Interval.</a></li>
 </ul>
 </li>
 </ul>
@@ -435,7 +435,7 @@ document.write(`
 <section id="calculating-the-confidence-interval">
 <h2>Calculating the Confidence Interval<a class="headerlink" href="#calculating-the-confidence-interval" title="Link to this heading">#</a></h2>
 <p>The procedure to find the confidence interval, the sample size, the <strong>margin of error</strong>, and the <strong>confidence level</strong> for a proportion is similar to that for the population mean, but the formulas are different.</p>
-<p>We know from the Central Limit Theorem that the distributions of sample proportions is</p>
+<p>We know from the Central Limit Theorem that the distribution of sample proportions is</p>
 <div class="math notranslate nohighlight">
 \[ \hat{P} \sim N\left(p, \sqrt{\frac{p(1 - p)}{n}}\right), \]</div>
 <p>where <span class="math notranslate nohighlight">\(p\)</span> is the population proportion and <span class="math notranslate nohighlight">\(n\)</span> is the sample size. Of course, as in the case with means, if we already knew the value of the population proportion <span class="math notranslate nohighlight">\(p\)</span>, we wouldn’t be estimating it using a confidence interval. We approximate the population proportion <span class="math notranslate nohighlight">\(p\)</span> with the point estimate <span class="math notranslate nohighlight">\(\hat{p}\)</span>. Then to construct a confidence interval, we will use the distribution</p>
@@ -458,7 +458,7 @@ document.write(`
 <hr class="docutils" />
 <section id="example-5-2-1">
 <h3>Example 5.2.1<a class="headerlink" href="#example-5-2-1" title="Link to this heading">#</a></h3>
-<p>A student polls his school to see if students in the school district are for or against new legislation regarding school uniforms. She surveys <span class="math notranslate nohighlight">\(600\)</span> students and finds that <span class="math notranslate nohighlight">\(480\)</span> are against the new legislation. Compute a <span class="math notranslate nohighlight">\(99\%\)</span> confidence interval for the true percent of students who are against the new legislation.</p>
+<p>A student wants to know if students in her school district are for or against new legislation regarding school uniforms. She surveys <span class="math notranslate nohighlight">\(600\)</span> randomly selected students from across the district and finds that <span class="math notranslate nohighlight">\(480\)</span> are against the new legislation. Compute a <span class="math notranslate nohighlight">\(99\%\)</span> confidence interval for the true percent of students who are against the new legislation.</p>
 <section id="solution">
 <h4>Solution<a class="headerlink" href="#solution" title="Link to this heading">#</a></h4>
 <p>First, note the given information:</p>
@@ -469,15 +469,15 @@ x &amp;= 480 \\
 \text{CL} &amp;= 0.99.
 \end{align*}\]</div>
 <p>Here, <span class="math notranslate nohighlight">\(x\)</span> represents the number of students who are against the new legislation.</p>
-<section id="part-1-find-the-sample-proportion-hat-p">
-<h5>Part 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.<a class="headerlink" href="#part-1-find-the-sample-proportion-hat-p" title="Link to this heading">#</a></h5>
+<section id="step-1-find-the-sample-proportion-hat-p">
+<h5>Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.<a class="headerlink" href="#step-1-find-the-sample-proportion-hat-p" title="Link to this heading">#</a></h5>
 <p>The sample proportion is</p>
 <div class="math notranslate nohighlight">
 \[ \hat{p} = \frac{x}{n} = \frac{480}{600} = 0.8. \]</div>
 <p>So <span class="math notranslate nohighlight">\(80\%\)</span> of the students surveyed are against the new legislation.</p>
 </section>
-<section id="part-2-find-z-alpha-2">
-<h5>Part 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.<a class="headerlink" href="#part-2-find-z-alpha-2" title="Link to this heading">#</a></h5>
+<section id="step-2-find-z-alpha-2">
+<h5>Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.<a class="headerlink" href="#step-2-find-z-alpha-2" title="Link to this heading">#</a></h5>
 <p>Since <span class="math notranslate nohighlight">\(\text{CL} = 0.99\)</span>, the area under the normal density function not in the confidence interval is</p>
 <div class="math notranslate nohighlight">
 \[\alpha = 1 - \text{CL} = 1 - 0.99 = 0.01. \]</div>
@@ -521,15 +521,15 @@ n &amp;= 50 \\
 x &amp;= 13 \\
 \text{CL} &amp;= 0.92
 \end{align*}\]</div>
-<section id="step-1-find-the-sample-proportion-hat-p">
-<h5>Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.<a class="headerlink" href="#step-1-find-the-sample-proportion-hat-p" title="Link to this heading">#</a></h5>
+<section id="id2">
+<h5>Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.<a class="headerlink" href="#id2" title="Link to this heading">#</a></h5>
 <p>The sample proportion is</p>
 <div class="math notranslate nohighlight">
 \[ \hat{p} = \frac{x}{n} = \frac{13}{50} = 0.26. \]</div>
-<p>So <span class="math notranslate nohighlight">\(26\%\)</span> of the <span class="math notranslate nohighlight">\(50\)</span> teens sampled have more than 500 friends on facebook.</p>
+<p>So <span class="math notranslate nohighlight">\(26\%\)</span> of the <span class="math notranslate nohighlight">\(50\)</span> teens sampled have more than 500 friends on Facebook.</p>
 </section>
-<section id="step-2-find-z-alpha-2">
-<h5>Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.<a class="headerlink" href="#step-2-find-z-alpha-2" title="Link to this heading">#</a></h5>
+<section id="id3">
+<h5>Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.<a class="headerlink" href="#id3" title="Link to this heading">#</a></h5>
 <p>The area under the normal density function inside the confidence interval is <span class="math notranslate nohighlight">\(\text{CL} = 0.92\)</span>. Thus, the area under the normal density function outside the confidence interval is</p>
 <div class="math notranslate nohighlight">
 \[ \alpha = 1 - \text{CL} = 1 - 0.92 = 0.08. \]</div>
@@ -546,14 +546,14 @@ x &amp;= 13 \\
 </div>
 <p>So <span class="math notranslate nohighlight">\(z_{0.04} = 1.7507\)</span>.</p>
 </section>
-<section id="id2">
-<h5>Step 3: Calculate the Margin of Error.<a class="headerlink" href="#id2" title="Link to this heading">#</a></h5>
+<section id="id4">
+<h5>Step 3: Calculate the Margin of Error.<a class="headerlink" href="#id4" title="Link to this heading">#</a></h5>
 <p>The margin of error is</p>
 <div class="math notranslate nohighlight">
 \[ E = z_{0.04}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} = 1.7507 \sqrt{\frac{0.26(1 - 0.26)}{50}} = 0.1086. \]</div>
 </section>
-<section id="id3">
-<h5>Step 4: Construct the Confidence Interval.<a class="headerlink" href="#id3" title="Link to this heading">#</a></h5>
+<section id="id5">
+<h5>Step 4: Construct the Confidence Interval.<a class="headerlink" href="#id5" title="Link to this heading">#</a></h5>
 <p>The confidence interval is</p>
 <div class="math notranslate nohighlight">
 \[ (\hat{p} - E, \hat{p} + E) = (0.26 - 0.1086, 0.26 + 0.1086) = (0.1514, 0.3686). \]</div>
@@ -633,8 +633,8 @@ x &amp;= 13 \\
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-the-confidence-interval">Calculating the Confidence Interval</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-5-2-1">Example 5.2.1</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-find-the-sample-proportion-hat-p">Part 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-find-z-alpha-2">Part 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-find-the-sample-proportion-hat-p">Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-find-z-alpha-2">Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-calculate-the-margin-of-error">Step 3: Calculate the Margin of Error.</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-construct-the-confidence-interval">Step 4: Construct the Confidence Interval.</a></li>
 </ul>
@@ -643,10 +643,10 @@ x &amp;= 13 \\
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-5-2-2">Example 5.2.2</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-find-the-sample-proportion-hat-p">Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-find-z-alpha-2">Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Step 3: Calculate the Margin of Error.</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Step 4: Construct the Confidence Interval.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Step 1: Find the sample proportion <span class="math notranslate nohighlight">\(\hat{p}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Step 2: Find <span class="math notranslate nohighlight">\(z_{\alpha/2}\)</span>.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Step 3: Calculate the Margin of Error.</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Step 4: Construct the Confidence Interval.</a></li>
 </ul>
 </li>
 </ul>

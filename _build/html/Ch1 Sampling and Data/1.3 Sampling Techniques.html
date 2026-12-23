@@ -876,11 +876,10 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[ k = \frac{30}{6} = 5. \]</div>
 <p>So Professor Baldwin will sample every <span class="math notranslate nohighlight">\(5\)</span>th student.</p>
-<p>To determine which student is the first student chosen to be sampled, Professor Baldwin uses R to randomly select one of the first 5 students.</p>
-<p>must randomly choose a starting point. To make sure the choice is truly random, we can use the <code>sample</code> function. We will choose <span class="math notranslate nohighlight">\(1\)</span> student from the list of <span class="math notranslate nohighlight">\(30\)</span> students as a starting point. Systematic sampling is frequently chosen because it is a simple method.</p>
+<p>To determine which student is the first student chosen to be sampled, Professor Baldwin uses the <code>sample</code> function in R to randomly select one of the first <span class="math notranslate nohighlight">\(k = 5\)</span> students. Systematic sampling is frequently chosen because it is a simple method.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Randomly choose one student as a starting point</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># Randomly choose one of the first 5 students as a starting point</span>
 <span class="nf">sample</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -891,7 +890,7 @@ document.write(`
 <aside class="margin sidebar">
 <p class="sidebar-title">Systematic Sampling Study Group</p>
 <div class="pst-scrollable-table-container"><table class="table" id="systematic-table">
-<caption><span class="caption-number">Table 1.3.4 </span><span class="caption-text">Students in the study group chosen by sytematic sampling.</span><a class="headerlink" href="#systematic-table" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 1.3.4 </span><span class="caption-text">Students in the study group chosen by systematic sampling.</span><a class="headerlink" href="#systematic-table" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Number</p></th>
 <th class="head"><p>Name</p></th>
@@ -1159,7 +1158,7 @@ document.write(`
 <div class="math notranslate nohighlight">
 \[ k = \frac{28}{5} = 5.6. \]</div>
 <p>But the size of the sampling interval must be a whole number, so we round <span class="math notranslate nohighlight">\(5.6\)</span> to a sampling interval of <span class="math notranslate nohighlight">\(k = 6\)</span>.</p>
-<p>Next, we will randomly choose one city with which to begin the systematic sampling. We use the <code>sample</code> function to choose one city from the from the first <span class="math notranslate nohighlight">\(k = 6\)</span> cities in the population. (Note that the first <span class="math notranslate nohighlight">\(6\)</span> cities are on rows <span class="math notranslate nohighlight">\(2\)</span> to <span class="math notranslate nohighlight">\(7\)</span>.)</p>
+<p>Next, we will randomly choose one city with which to begin the systematic sampling. We use the <code>sample</code> function to choose one city from the first <span class="math notranslate nohighlight">\(k = 6\)</span> cities in the population. (Note that the first <span class="math notranslate nohighlight">\(6\)</span> cities are on rows <span class="math notranslate nohighlight">\(2\)</span> to <span class="math notranslate nohighlight">\(7\)</span>.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">sample</span><span class="p">(</span><span class="m">2</span><span class="o">:</span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
@@ -1176,7 +1175,7 @@ document.write(`
 <hr class="docutils" />
 <section id="stratified-sampling">
 <h2>Stratified Sampling<a class="headerlink" href="#stratified-sampling" title="Link to this heading">#</a></h2>
-<p>To choose a <strong>stratified sample</strong>, divide the population into groups called strata, then randomly choose a <strong>proportionate</strong> number of members from each stratum. For example, if a certain stratum consists of 27% of the population, the sample should have 27% of its members taken from that strata. Usually, strata are chosen to guarantee that certain important characteristics of the population are present in the sample. For instance, imagine a pollster wants to make sure their sample accurately represents each ethnicity of the population. The pollster can do this using stratified sampling where the strata are the different ethnicities of the population. If the population is 13.4% African American and 5.9% Asian, then the pollster’s stratified sample will be 13.4% African American and 5.9% Asian.</p>
+<p>To choose a <strong>stratified sample</strong>, divide the population into groups called strata, then randomly choose a <strong>proportionate</strong> number of members from each stratum. For example, if a certain stratum consists of 27% of the population, the sample should have 27% of its members taken from that stratum. Usually, strata are chosen to guarantee that certain important characteristics of the population are present in the sample. For instance, imagine a pollster wants to make sure their sample accurately represents each ethnicity of the population. The pollster can do this using stratified sampling where the strata are the different ethnicities of the population. If the population is 13.4% African American and 5.9% Asian, then the pollster’s stratified sample will be 13.4% African American and 5.9% Asian.</p>
 <figure class="align-default" id="id9">
 <a class="reference internal image-reference" href="../_images/Stratified_sampling.png"><img alt="Four individuals are chosen from a population of twelve individuals by dividing the population into strata (groups) and sampling a proportionate number of individuals from each strata." src="../_images/Stratified_sampling.png" style="width: 60%;" />
 </a>
@@ -1409,7 +1408,7 @@ document.write(`
 </div>
 </aside>
 <p>The last student in the study group is student 2 (Macierz) from the “Grade C or Lower” stratum. (See <a class="reference internal" href="#stratified-table"><span class="std std-numref">Table 1.3.7</span></a>.)</p>
-<p>Unlike other sampling methods, stratified sampling guarantees that important characteristics of the population (the characteristics that determine the strata) are properly represented in the sample. However, it can be difficult to implement, since the size of each stratum and which stratum each member of the population belong to must be known beforehand.</p>
+<p>Unlike other sampling methods, stratified sampling guarantees that important characteristics of the population (the characteristics that determine the strata) are properly represented in the sample. However, it can be difficult to implement, since the size of each stratum and which stratum each member of the population belongs to must be known beforehand.</p>
 <hr class="docutils" />
 <section id="example-1-3-3">
 <h3>Example 1.3.3<a class="headerlink" href="#example-1-3-3" title="Link to this heading">#</a></h3>
@@ -1426,7 +1425,7 @@ document.write(`
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Less that $500</p></td>
+<tr class="row-even"><td><p>Less than $500</p></td>
 <td><p>9.2%</p></td>
 </tr>
 <tr class="row-odd"><td><p>$500 to $999</p></td>
@@ -1453,7 +1452,7 @@ document.write(`
 <p>How many renters with rents between $1,500 and $1,999 should the economist include in her sample?</p>
 <section id="id11">
 <h4>Solution<a class="headerlink" href="#id11" title="Link to this heading">#</a></h4>
-<p>To find the number of renters that should be included in the sample with rents between $1,500 and $1,999, we need to multiply the proportion of renters with rents between $1,500 and $1,999 in the population with the size of the sample. From the table, we can see that the proportion of renters in this strata is 15.2% = 0.152. (Note, when performing mathematics with percentages, we must always first convert percentages to decimals.) Since the economist wants a sample of size 400, we simply multiply 0.152 by 400 to find the number of individuals we should sample from the strata.</p>
+<p>To find the number of renters that should be included in the sample with rents between $1,500 and $1,999, we need to multiply the proportion of renters with rents between $1,500 and $1,999 in the population with the size of the sample. From the table, we can see that the proportion of renters in this stratum is 15.2% = 0.152. (Note, when performing mathematics with percentages, we must always first convert percentages to decimals.) Since the economist wants a sample of size 400, we simply multiply 0.152 by 400 to find the number of individuals we should sample from the stratum.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="m">0.152</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">400</span>

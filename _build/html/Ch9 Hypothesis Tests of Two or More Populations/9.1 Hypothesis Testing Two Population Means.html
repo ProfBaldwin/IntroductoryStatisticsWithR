@@ -491,7 +491,7 @@ H_a:\ \mu_1 - \mu_2 &lt; 0.
 </div>
 <section id="step-1-state-the-null-and-alternative-hypotheses">
 <h5>Step 1: State the null and alternative hypotheses.<a class="headerlink" href="#step-1-state-the-null-and-alternative-hypotheses" title="Link to this heading">#</a></h5>
-<p>The community group believes that a student who graduates from college A has taken more math classes, on the average, than a student who graguates from college B. Mathematically, this means the community group believes <span class="math notranslate nohighlight">\(\mu_A &gt; \mu_B\)</span>, where <span class="math notranslate nohighlight">\(\mu_A\)</span> is the average number of math classes a graduate from college A takes, and <span class="math notranslate nohighlight">\(\mu_B\)</span> is the average number of math classes a graduate from college B takes. But to perform a hypothesis test, we need to test the difference in the population means, so we rewrite <span class="math notranslate nohighlight">\(\mu_A &gt; \mu_B\)</span> as  <span class="math notranslate nohighlight">\(\mu_A - \mu_B &gt; 0\)</span>. Thus,</p>
+<p>The community group believes that a student who graduates from college A has taken more math classes, on the average, than a student who graduates from college B. Mathematically, this means the community group believes <span class="math notranslate nohighlight">\(\mu_A &gt; \mu_B\)</span>, where <span class="math notranslate nohighlight">\(\mu_A\)</span> is the average number of math classes a graduate from college A takes, and <span class="math notranslate nohighlight">\(\mu_B\)</span> is the average number of math classes a graduate from college B takes. But to perform a hypothesis test, we need to test the difference in the population means, so we rewrite <span class="math notranslate nohighlight">\(\mu_A &gt; \mu_B\)</span> as  <span class="math notranslate nohighlight">\(\mu_A - \mu_B &gt; 0\)</span>. Thus,</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 H_0:&amp;\ \mu_A - \mu_B \leq 0 \\
@@ -516,7 +516,7 @@ H_a:&amp;\ \mu_A - \mu_B &gt; 0
 <p>The test statistic is given by the <span class="math notranslate nohighlight">\(t\)</span>-score</p>
 <div class="math notranslate nohighlight">
 \[ t = \frac{(\bar{x}_A - \bar{x}_B) - (\mu_A - \mu_B)}{\sqrt{\frac{s_A^2}{n_A} + \frac{s_B^2}{n_B}}} = \frac{0.5 - 0}{0.5618} = 0.8900. \]</div>
-<p>Since the alternative hypothesis <span class="math notranslate nohighlight">\(H_a\)</span> uses a “greather-than” symbol, we will perform a right-tailed test. The <span class="math notranslate nohighlight">\(p\)</span>-value is <span class="math notranslate nohighlight">\(P(t \geq 0.8900)\)</span>.</p>
+<p>Since the alternative hypothesis <span class="math notranslate nohighlight">\(H_a\)</span> uses a “greater-than” symbol, we will perform a right-tailed test. The <span class="math notranslate nohighlight">\(p\)</span>-value is <span class="math notranslate nohighlight">\(P(t \geq 0.8900)\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">pt</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.8900</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">)</span>
@@ -633,7 +633,7 @@ H_a:&amp;\ \mu_1 - \mu_2 \neq 0
 <p>The test statistic is the <span class="math notranslate nohighlight">\(t\)</span>-score</p>
 <div class="math notranslate nohighlight">
 \[ t = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}} = \frac{-12.094 - 0}{3.7567} = -3.2193. \]</div>
-<p>Since the alternative hypothesis <span class="math notranslate nohighlight">\(H_a\)</span> uses a “not-equal-to” symbol, we will perform a two-tailed test. That means that <em>half</em> the <span class="math notranslate nohighlight">\(p\)</span>-value is <span class="math notranslate nohighlight">\(P(t \leq -3.1293)\)</span>. Let’s calculate using R.</p>
+<p>Since the alternative hypothesis <span class="math notranslate nohighlight">\(H_a\)</span> uses a “not-equal-to” symbol, we will perform a two-tailed test. That means that <em>half</em> the <span class="math notranslate nohighlight">\(p\)</span>-value is <span class="math notranslate nohighlight">\(P(t \leq -3.2193)\)</span>. Let’s calculate using R.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">pt</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">-3.2193</span><span class="p">,</span><span class="w"> </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">29</span><span class="p">)</span>
@@ -643,7 +643,7 @@ H_a:&amp;\ \mu_1 - \mu_2 \neq 0
 <div class="cell_output docutils container">
 <div class="output text_html">0.00157932307641113</div></div>
 </div>
-<p>So <span class="math notranslate nohighlight">\(P(t \leq -3.1293) = 0.0016\)</span>, meaing the <span class="math notranslate nohighlight">\(p\)</span>-value is</p>
+<p>So <span class="math notranslate nohighlight">\(P(t \leq -3.2193) = 0.0016\)</span>, meaning the <span class="math notranslate nohighlight">\(p\)</span>-value is</p>
 <div class="math notranslate nohighlight">
 \[ p\text{-value} = 2(0.0016) = 0.0032. \]</div>
 </section>

@@ -435,7 +435,7 @@ document.write(`
 \end{align*}\]</div>
 <p>ANOVA works by comparing the approximate variance <em>between</em> the samples (that is, how much the samples vary with each other) with the approximate variance <em>within</em> the samples (that is, how much on average each sample varies on its own). If the null hypothesis is true so that the population means are all equal, then the variance between the samples and the variance within the samples should be about equal.</p>
 <figure class="align-default" id="anova-illustration">
-<a class="reference internal image-reference" href="../_images/anova_illustration.png"><img alt="Two groups of box plots are pictures, with four box plots in group A and four box plots in group B. There is little variation between the box plots in group A. There is significant variation between the box plots in group B." src="../_images/anova_illustration.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/anova_illustration.png"><img alt="Two groups of box plots are pictured, with four box plots in group A and four box plots in group B. There is little variation between the box plots in group A. There is significant variation between the box plots in group B." src="../_images/anova_illustration.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-number">Fig. 9.3.1 </span><span class="caption-text">The four box plots in group A represent four populations. There is little variation between the box plots in group A. It might be reasonable to expect the populations in group A to all have the same mean. Compare this to the four populations represented by the four box plots in group B. There is significant variation between the box plots in group B. We might expect the populations in group B to have different means.</span><a class="headerlink" href="#anova-illustration" title="Link to this image">#</a></p>
@@ -543,7 +543,7 @@ DFT &amp;= k - 1.
 <p>The second estimate of the variance is <span class="math notranslate nohighlight">\(MSE\)</span>, which is the <strong>m</strong>ean <strong>s</strong>quare estimate for <strong>e</strong>rrors. <span class="math notranslate nohighlight">\(MSE\)</span> measures the variance <em>within</em> the samples. We calculate <span class="math notranslate nohighlight">\(MSE\)</span> using the formula</p>
 <div class="math notranslate nohighlight">
 \[ MSE = \frac{SSE}{DFE}, \]</div>
-<p>where <span class="math notranslate nohighlight">\(SSE\)</span>, the <strong>sum</strong> of <strong>s</strong>quares for <strong>e</strong>rrors, is the total sum of squared differences between the data values of each sample and the sample’s mean, and <span class="math notranslate nohighlight">\(DFE\)</span> is the degrees of freedom for errors. We calculate <span class="math notranslate nohighlight">\(SSE\)</span> and <span class="math notranslate nohighlight">\(DFE\)</span> using the formulas</p>
+<p>where <span class="math notranslate nohighlight">\(SSE\)</span>, the <strong>s</strong>um of <strong>s</strong>quares for <strong>e</strong>rrors, is the total sum of squared differences between the data values of each sample and the sample’s mean, and <span class="math notranslate nohighlight">\(DFE\)</span> is the degrees of freedom for errors. We calculate <span class="math notranslate nohighlight">\(SSE\)</span> and <span class="math notranslate nohighlight">\(DFE\)</span> using the formulas</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 SSE &amp;= \sum (x_1 - \bar{x}_1)^2 + \sum (x_2 - \bar{x}_2)^2 + \cdots + \sum (x_k - \bar{x}_k)^2, \\
@@ -553,13 +553,11 @@ DFE &amp;= (n_1 - 1) + (n_2 - 1) + \cdots + (n_k - 1).
 <div class="math notranslate nohighlight">
 \[ F = \frac{MST}{MSE}. \]</div>
 <p>We use an <span class="math notranslate nohighlight">\(F\)</span>-distribution with numerator degrees of freedom <span class="math notranslate nohighlight">\(DFT\)</span> and denominator degrees of freedom <span class="math notranslate nohighlight">\(DFE\)</span> to calculate the <span class="math notranslate nohighlight">\(p\)</span>-value.</p>
-<p>If the null hypothesis is true (that is, if the means of all the populations are equal), then we would expect the variance between samples, <span class="math notranslate nohighlight">\(MST\)</span>, to be no larger than the average variance within a sample, <span class="math notranslate nohighlight">\(MSE\)</span>. In this case,</p>
+<p>If the null hypothesis is true (that is, if the means of all the populations are equal), then <span class="math notranslate nohighlight">\(MST\)</span> and <span class="math notranslate nohighlight">\(MSE\)</span> both estimate the same variance, so we would expect them to be about equal. In this case,</p>
 <div class="math notranslate nohighlight">
-\[F = \frac{MST}{MSE} \leq 1.\]</div>
-<p>But if the null hypothesis is not true, then we would expect the variance between samples, <span class="math notranslate nohighlight">\(MST\)</span>, to be greater than the average variance within a sample, <span class="math notranslate nohighlight">\(MSE\)</span>, in which case</p>
-<div class="math notranslate nohighlight">
-\[F = \frac{MST}{MSE} &gt; 1.\]</div>
-<p>Because of this, an ANOVA test is always a right-tailed test.</p>
+\[F = \frac{MST}{MSE} \approx 1,\]</div>
+<p>though <span class="math notranslate nohighlight">\(F\)</span> may be somewhat larger or smaller than <span class="math notranslate nohighlight">\(1\)</span> just by chance.</p>
+<p>But if the null hypothesis is not true, then we would expect the variance between samples, <span class="math notranslate nohighlight">\(MST\)</span>, to be greater than the average variance within a sample, <span class="math notranslate nohighlight">\(MSE\)</span>, which makes <span class="math notranslate nohighlight">\(F\)</span> larger. The larger <span class="math notranslate nohighlight">\(F\)</span> is, the stronger the evidence is against the null hypothesis. Because of this, an ANOVA test is always a right-tailed test.</p>
 <p>The general steps for completing a hypothesis test have not changed:</p>
 <ol class="arabic simple">
 <li><p>State the null and alternative hypotheses.</p></li>
@@ -693,7 +691,7 @@ H_a:&amp;\ \text{At least one mean isn't equal to the other means}
 </div>
 <p>We find that <span class="math notranslate nohighlight">\(SSE = 38587.243\)</span>. Using this value for <span class="math notranslate nohighlight">\(SSE\)</span> together with the value for <span class="math notranslate nohighlight">\(DFE\)</span> we found earlier, we can calculate</p>
 <div class="math notranslate nohighlight">
-\[ MSE = \frac{SSE}{DSE}. \]</div>
+\[ MSE = \frac{SSE}{DFE}. \]</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">DFE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">127</span>
@@ -761,7 +759,7 @@ H_a:&amp;\ \text{At least one mean isn't equal to the other means}
 </section>
 <section id="step-4-draw-a-conclusion">
 <h5>Step 4: Draw a conclusion.<a class="headerlink" href="#step-4-draw-a-conclusion" title="Link to this heading">#</a></h5>
-<p>Since the <span class="math notranslate nohighlight">\(p\)</span>-value <span class="math notranslate nohighlight">\(= 0.062 \geq 0.06 = \alpha\)</span>, we do <em>not</em> reject the null hypothesis. There is not enough evidence to conclude that the average daily high temperature for at least one year is different than average in the other years sampled.</p>
+<p>Since the <span class="math notranslate nohighlight">\(p\)</span>-value <span class="math notranslate nohighlight">\(= 0.062 \geq 0.06 = \alpha\)</span>, we do <em>not</em> reject the null hypothesis. There is not enough evidence to conclude that the average daily high temperature for at least one year is different than the average in the other years sampled.</p>
 </section>
 </section>
 </section>

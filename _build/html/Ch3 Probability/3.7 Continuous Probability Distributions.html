@@ -436,7 +436,7 @@ document.write(`
 </section>
 <section id="id1">
 <h2>Continuous Probability Distributions<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>If the outcome of an experiment can take on take on the value of any fraction, decimal, or irrational number within the range of allowed values, we say the experiment has a <strong>continuous probability distribution</strong>. For example, if we conduct an experiment where we measure the height of a randomly chosen person, the outcome could be that the individual is <span class="math notranslate nohighlight">\(64.41\)</span> inches tall, or maybe <span class="math notranslate nohighlight">\(72.683\)</span> inches tall, or it could be any decimal value in between.</p>
+<p>If the outcome of an experiment can take on the value of any fraction, decimal, or irrational number within the range of allowed values, we say the experiment has a <strong>continuous probability distribution</strong>. For example, if we conduct an experiment where we measure the height of a randomly chosen person, the outcome could be that the individual is <span class="math notranslate nohighlight">\(64.41\)</span> inches tall, or maybe <span class="math notranslate nohighlight">\(72.683\)</span> inches tall, or it could be any decimal value in between.</p>
 <p>A continuous probability distribution can be described using a <strong>probability density function</strong>. The graph of a probability density function can be used to tell us how likely any range of outcomes is likely to be. Specifically, the area under the curve within a range of values is the probability that the outcome will be within that range of values. In short, when dealing with probability density functions,</p>
 <div class="math notranslate nohighlight">
 \[\text{Probability} = \text{Area}. \]</div>
@@ -451,8 +451,8 @@ document.write(`
 <p>In this section, we will deal only with calculating the area for regions with shapes we are familiar with from geometry, like rectangles, circles, and triangles. We will learn how to calculate the areas of some regions with more complex shapes later.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Since, for continuous probability distributions, we find probability by calculating the area under a probability density function, we can only find probabilities for <em>ranges</em> of values, not for <em>individual</em> values. It makes sense to find <span class="math notranslate nohighlight">\(P(14 &lt; X &lt; 18)\)</span> because the length of the base of the area over that range from <span class="math notranslate nohighlight">\(x = 14\)</span> to <span class="math notranslate nohighlight">\(x = 18\)</span> is <span class="math notranslate nohighlight">\(18 - 14 = 4\)</span>. It doesn’t make sense to find <span class="math notranslate nohighlight">\(P(X = 16)\)</span> because the region over <span class="math notranslate nohighlight">\(x = 16\)</span> has no base of any length, so it doesn’t make sense to talk about the area of the region in this context.</p>
-<p>For the same reason, a probability like <span class="math notranslate nohighlight">\(P(X &lt; 8)\)</span> would have the same value as <span class="math notranslate nohighlight">\(P(X \leq 8)\)</span> when dealing with. The length of the base up to <span class="math notranslate nohighlight">\(x = 7.99999...\)</span> is effectively the same as the length of the base up to <span class="math notranslate nohighlight">\(x = 8\)</span>.</p>
+<p>Since, for continuous probability distributions, we find probability by calculating the area under a probability density function, we work with probabilities for <em>ranges</em> of values, not for <em>individual</em> values. The probability <span class="math notranslate nohighlight">\(P(14 &lt; X &lt; 18)\)</span> can be positive because the region over that range has a base of length <span class="math notranslate nohighlight">\(18 - 14 = 4\)</span>. But the probability of any individual value is <span class="math notranslate nohighlight">\(0\)</span>. For example, <span class="math notranslate nohighlight">\(P(X = 16) = 0\)</span> because the region over <span class="math notranslate nohighlight">\(x = 16\)</span> has a base of length <span class="math notranslate nohighlight">\(0\)</span>, so its area is <span class="math notranslate nohighlight">\(0\)</span>.</p>
+<p>For the same reason, a probability like <span class="math notranslate nohighlight">\(P(X &lt; 8)\)</span> would have the same value as <span class="math notranslate nohighlight">\(P(X \leq 8)\)</span> when dealing with a continuous probability distribution. The only difference between the two is the individual value <span class="math notranslate nohighlight">\(x = 8\)</span>, and <span class="math notranslate nohighlight">\(P(X = 8) = 0\)</span>.</p>
 </div>
 <hr class="docutils" />
 <section id="example-3-7-1">
@@ -489,7 +489,7 @@ document.write(`
 <section id="id2">
 <h4>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
 <p>For a graph or function to be a probability density function, it needs to satisfy two criteria.</p>
-<p>First, is the graph entirely above the <span class="math notranslate nohighlight">\(x\)</span>-axis so no probabilities are less than zero? No, we can see on that the graph is below the <span class="math notranslate nohighlight">\(x\)</span>-axis between <span class="math notranslate nohighlight">\(x = 0\)</span> and <span class="math notranslate nohighlight">\(x = 2\)</span>. Since the function fails this first criterion, we know it is not a probability density function. We do not need to check the second criterion.</p>
+<p>First, is the graph entirely above the <span class="math notranslate nohighlight">\(x\)</span>-axis so no probabilities are less than zero? No, we can see that the graph is below the <span class="math notranslate nohighlight">\(x\)</span>-axis between <span class="math notranslate nohighlight">\(x = 0\)</span> and <span class="math notranslate nohighlight">\(x = 2\)</span>. Since the function fails this first criterion, we know it is not a probability density function. We do not need to check the second criterion.</p>
 </section>
 </section>
 <hr class="docutils" />
@@ -586,10 +586,10 @@ document.write(`
 \[ y = \frac{1}{8}(1) + \frac{3}{8} = 0.5, \]</div>
 <p>so the line ends at the point <span class="math notranslate nohighlight">\((x, y) = (1, 0.5)\)</span>. (See <a class="reference internal" href="#pdf-tri2"><span class="std std-numref">Figure 3.7.8</span></a>)</p>
 <figure class="align-default" id="pdf-tri2">
-<a class="reference internal image-reference" href="../_images/pdf_tri2.png"><img alt="A line segment of from (x, y) = (-3, 0) to (x, y) = (1, 0.5)." src="../_images/pdf_tri2.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/pdf_tri2.png"><img alt="A line segment from (x, y) = (-3, 0) to (x, y) = (1, 0.5)." src="../_images/pdf_tri2.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 3.7.8 </span><span class="caption-text">A line segment of from <span class="math notranslate nohighlight">\((x, y) = (-3, 0)\)</span> to <span class="math notranslate nohighlight">\((x, y) = (1, 0.5)\)</span>.</span><a class="headerlink" href="#pdf-tri2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 3.7.8 </span><span class="caption-text">A line segment from <span class="math notranslate nohighlight">\((x, y) = (-3, 0)\)</span> to <span class="math notranslate nohighlight">\((x, y) = (1, 0.5)\)</span>.</span><a class="headerlink" href="#pdf-tri2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Note the total area under the function has a triangular shape. Since the length of the base of the triangle is <span class="math notranslate nohighlight">\(1 - (-3) = 4\)</span>, and the height is <span class="math notranslate nohighlight">\(0.5\)</span>, the area of the triangle is</p>
@@ -598,12 +598,12 @@ document.write(`
 <p>which means the function really is a probability density function, as the problem statement claims.</p>
 <section id="id6">
 <h5>Part 1<a class="headerlink" href="#id6" title="Link to this heading">#</a></h5>
-<p>To find <span class="math notranslate nohighlight">\(P(X &lt; -1.5)\)</span>, we need to calculate the area under the graph over the range where <span class="math notranslate nohighlight">\(x &lt; 1.5\)</span>. (See <a class="reference internal" href="#pdf-tri2-area1"><span class="std std-numref">Figure 3.7.9</span></a>.)</p>
+<p>To find <span class="math notranslate nohighlight">\(P(X &lt; -1.5)\)</span>, we need to calculate the area under the graph over the range where <span class="math notranslate nohighlight">\(x &lt; -1.5\)</span>. (See <a class="reference internal" href="#pdf-tri2-area1"><span class="std std-numref">Figure 3.7.9</span></a>.)</p>
 <figure class="align-default" id="pdf-tri2-area1">
-<a class="reference internal image-reference" href="../_images/pdf_tri2_area1.png"><img alt="A line segment of from (x, y) = (-3, 0) to (x, y) = (1, 0.5). The area under the line segment from x = -3 to x = -1.5 is shaded blue." src="../_images/pdf_tri2_area1.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/pdf_tri2_area1.png"><img alt="A line segment from (x, y) = (-3, 0) to (x, y) = (1, 0.5). The area under the line segment from x = -3 to x = -1.5 is shaded blue." src="../_images/pdf_tri2_area1.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 3.7.9 </span><span class="caption-text">A line segment of from <span class="math notranslate nohighlight">\((x, y) = (-3, 0)\)</span> to <span class="math notranslate nohighlight">\((x, y) = (1, 0.5)\)</span>. The area of the shaded blue region is <span class="math notranslate nohighlight">\(P(X &lt; -1.5)\)</span>.</span><a class="headerlink" href="#pdf-tri2-area1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 3.7.9 </span><span class="caption-text">A line segment from <span class="math notranslate nohighlight">\((x, y) = (-3, 0)\)</span> to <span class="math notranslate nohighlight">\((x, y) = (1, 0.5)\)</span>. The area of the shaded blue region is <span class="math notranslate nohighlight">\(P(X &lt; -1.5)\)</span>.</span><a class="headerlink" href="#pdf-tri2-area1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This region has a triangular shape, so we can find the area using the formula for the area of a triangle. The length of the base of the triangle is <span class="math notranslate nohighlight">\((-1.5) - (-3.0) = 1.5\)</span>. To find the height of the triangle, we can plug the <span class="math notranslate nohighlight">\(x\)</span>-value at which the triangle is highest, <span class="math notranslate nohighlight">\(x = -1.5\)</span>, into the probability density function:</p>
@@ -616,12 +616,12 @@ document.write(`
 </section>
 <section id="id7">
 <h5>Part 2<a class="headerlink" href="#id7" title="Link to this heading">#</a></h5>
-<p>To find <span class="math notranslate nohighlight">\(P(X &gt; -1.5)\)</span>, we need to calculate the area under the graph over the range where <span class="math notranslate nohighlight">\(x &gt; 1.5\)</span>. (See <a class="reference internal" href="#pdf-tri2-area2"><span class="std std-numref">Figure 3.7.10</span></a>.)</p>
+<p>To find <span class="math notranslate nohighlight">\(P(X &gt; -1.5)\)</span>, we need to calculate the area under the graph over the range where <span class="math notranslate nohighlight">\(x &gt; -1.5\)</span>. (See <a class="reference internal" href="#pdf-tri2-area2"><span class="std std-numref">Figure 3.7.10</span></a>.)</p>
 <figure class="align-default" id="pdf-tri2-area2">
-<a class="reference internal image-reference" href="../_images/pdf_tri2_area2.png"><img alt="A line segment of from (x, y) = (-3, 0) to (x, y) = (1, 0.5). The area under the line segment from x = -1.5 to x = 1 is shaded blue." src="../_images/pdf_tri2_area2.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="../_images/pdf_tri2_area2.png"><img alt="A line segment from (x, y) = (-3, 0) to (x, y) = (1, 0.5). The area under the line segment from x = -1.5 to x = 1 is shaded blue." src="../_images/pdf_tri2_area2.png" style="width: 100%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 3.7.10 </span><span class="caption-text">A line segment of from <span class="math notranslate nohighlight">\((x, y) = (-3, 0)\)</span> to <span class="math notranslate nohighlight">\((x, y) = (1, 0.5)\)</span>. The area of the shaded blue region is <span class="math notranslate nohighlight">\(P(X &gt; -1.5)\)</span>.</span><a class="headerlink" href="#pdf-tri2-area2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 3.7.10 </span><span class="caption-text">A line segment from <span class="math notranslate nohighlight">\((x, y) = (-3, 0)\)</span> to <span class="math notranslate nohighlight">\((x, y) = (1, 0.5)\)</span>. The area of the shaded blue region is <span class="math notranslate nohighlight">\(P(X &gt; -1.5)\)</span>.</span><a class="headerlink" href="#pdf-tri2-area2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This region has the shape of a trapezoid. The formula for calculating the area of a trapezoid isn’t too hard, but you probably don’t remember it. In this particular case, there is an easier way to calculate the area of the region. We just need to observe that the area over <span class="math notranslate nohighlight">\(x &lt; -1.5\)</span> and the area over <span class="math notranslate nohighlight">\(x &gt; -1.5\)</span> are complementary, since together they cover the total area under the probability density function. That means</p>

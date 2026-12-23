@@ -388,9 +388,12 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-2">Example 2.2.2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-3">Example 2.2.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-2">Example 2.2.2</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-3">Example 2.2.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
 </li>
 </ul>
@@ -419,9 +422,9 @@ document.write(`
 <p>The “center” of a data set is also a way of describing location. The two most widely used measures of the “center” of the data are the <strong>mean</strong> (average) and the <strong>median</strong>. To calculate the mean weight of 50 people, add the 50 weights together and divide by 50. In the last section, we learned that the median is the second quartile <span class="math notranslate nohighlight">\(Q_2\)</span> or the 50th percentile. To find the median weight of the 50 people, order the data and find the number that splits the data into two equal parts. The median is generally a better measure of the center when there are extreme values or outliers because it is not affected by the precise numerical values of the outliers. The mean is the most common measure of the center.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The words <em>mean</em> and <em>average</em> are often used interchangeably. The substitution of one word for the other is common practice. The technical term for the type of mean we a discussing in this section is <em>arithmetic mean</em>, and <em>average</em> is technically a general term for any center location. For example, the <em>median</em> of a data set is also technically an average of the data set because it is one measure of the center location. However, in practice among non-statisticians, the <em>average</em> of a data set is commonly understood as the <em>arithmetic mean</em>.</p>
+<p>The words <em>mean</em> and <em>average</em> are often used interchangeably. The substitution of one word for the other is common practice. The technical term for the type of mean we are discussing in this section is <em>arithmetic mean</em>, and <em>average</em> is technically a general term for any center location. For example, the <em>median</em> of a data set is also technically an average of the data set because it is one measure of the center location. However, in practice among non-statisticians, the <em>average</em> of a data set is commonly understood as the <em>arithmetic mean</em>.</p>
 </div>
-<p>We use different symbols to differentiate between the mean of a sample and the mean of a population. The letter used to represent the sample mean is an x with a bar over it (pronounced “x bar”): <span class="math notranslate nohighlight">\(\bar{x}\)</span>. The Greek letter <span class="math notranslate nohighlight">\(\mu\)</span> (pronounced “mew” and spelled in English “mu”) represents the population mean. Both the sample mean and population mean are calculated the same way: add together all the data values in the sample or population, then divide by the number of data values in the sample of population. In practice, we usually calculate the sample mean <span class="math notranslate nohighlight">\(\bar{x}\)</span>. If we know enough about the population to calculate the population mean <span class="math notranslate nohighlight">\(\mu\)</span>, then we don’t need to collect a smaller sample to estimate features of the population.</p>
+<p>We use different symbols to differentiate between the mean of a sample and the mean of a population. The letter used to represent the sample mean is an x with a bar over it (pronounced “x bar”): <span class="math notranslate nohighlight">\(\bar{x}\)</span>. The Greek letter <span class="math notranslate nohighlight">\(\mu\)</span> (pronounced “mew” and spelled in English “mu”) represents the population mean. Both the sample mean and population mean are calculated the same way: add together all the data values in the sample or population, then divide by the number of data values in the sample or population. In practice, we usually calculate the sample mean <span class="math notranslate nohighlight">\(\bar{x}\)</span>. If we know enough about the population to calculate the population mean <span class="math notranslate nohighlight">\(\mu\)</span>, then we don’t need to collect a smaller sample to estimate features of the population.</p>
 <p>When each value in the data set is not unique, the mean can be calculated by multiplying each distinct value by its frequency and then dividing the sum by the total number of data values.  To see that both ways of calculating the mean are the same, consider this sample of 11 data values:</p>
 <center>
     1, 1, 1, 2, 2, 3, 4, 4, 4, 4, 4
@@ -457,7 +460,7 @@ document.write(`
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In each case, we first calculate the mean and store the value in the variable <code>xbar</code>. To have the computer display the value that we stored in <code>xbar</code>, we simply type <code>xbar</code> by itself on the next line. If we don’t type that extra <code>xbar</code>, the computer will store the value of the mean in the variable, but it won’t tell use what the mean is.</p>
+<p>In each case, we first calculate the mean and store the value in the variable <code>xbar</code>. To have the computer display the value that we stored in <code>xbar</code>, we simply type <code>xbar</code> by itself on the next line. If we don’t type that extra <code>xbar</code>, the computer will store the value of the mean in the variable, but it won’t tell us what the mean is.</p>
 </div>
 <p>Observe that all we do to calculate the mean is add all the data values together, then divide by the number of data values. This concept can be more succinctly expressed using the formula</p>
 <div class="math notranslate nohighlight">
@@ -465,7 +468,7 @@ document.write(`
 <p>We use <span class="math notranslate nohighlight">\(\sum\)</span> (the capital Greek letter sigma) when we want to add up or find the sum of values. In this case, the formula is telling us to add up all the <span class="math notranslate nohighlight">\(x\)</span>’s, where we use <span class="math notranslate nohighlight">\(x\)</span> as a placeholder for the data values in the sample. Then we divide the sum of <span class="math notranslate nohighlight">\(x\)</span>’s by <span class="math notranslate nohighlight">\(n\)</span>, where <span class="math notranslate nohighlight">\(n\)</span> is the number of data values in the sample. Note, though we’ve used the sample mean <span class="math notranslate nohighlight">\(\bar{x}\)</span> in the formula, the formula is essentially the same for the population mean <span class="math notranslate nohighlight">\(\mu\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \mu = \frac{\sum x}{N}, \]</div>
-<p>where the <span class="math notranslate nohighlight">\(x\)</span>’s are the the data values in the population, and <span class="math notranslate nohighlight">\(N\)</span> is the number of data values in the population.</p>
+<p>where the <span class="math notranslate nohighlight">\(x\)</span>’s are the data values in the population, and <span class="math notranslate nohighlight">\(N\)</span> is the number of data values in the population.</p>
 <p>Calculating a mean is easy using R. We can use the <code>sum</code> function to add up the values in a list, which gives us <span class="math notranslate nohighlight">\(\sum x\)</span>. And we can use the <code>length</code> function to find out how many values are in a list, which gives us the sample size <span class="math notranslate nohighlight">\(n\)</span> (or population size <span class="math notranslate nohighlight">\(N\)</span> if working with an entire population). Both the <code>sum</code> function and the <code>length</code> function have just one argument:</p>
 <div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </pre></div>
@@ -499,7 +502,7 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<p>We’ve already discussed the median: the median <span class="math notranslate nohighlight">\(M\)</span> is the same as <span class="math notranslate nohighlight">\(Q_2\)</span>, the second quartile, or the 50th percentile. The median is the ‘middle value’ of the data: exactly half the data are greater than the median, and exactly half the data are less than the median. We’ve seen that we can find the median in R using <code>quantile(x, probs=0.50)</code>, where <code>x</code> is the list of data values we want the median of. For example, to find the median of the data above, we would type:</p>
+<p>We’ve already discussed the median: the median <span class="math notranslate nohighlight">\(M\)</span> is the same as <span class="math notranslate nohighlight">\(Q_2\)</span>, the second quartile, or the 50th percentile. The median is the ‘middle value’ of the data: about half the data are greater than the median, and about half the data are less than the median. We’ve seen that we can find the median in R using <code>quantile(x, probs=0.50)</code>, where <code>x</code> is the list of data values we want the median of. For example, to find the median of the data above, we would type:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
@@ -511,7 +514,7 @@ document.write(`
 <div class="cell_output docutils container">
 <div class="output text_html"><strong>50%:</strong> 3</div></div>
 </div>
-<p>The median is <span class="math notranslate nohighlight">\(M = 3\)</span>. Exactly half the values in the data are less than the median, and exactly half the values is the data are greater than the median.</p>
+<p>The median is <span class="math notranslate nohighlight">\(M = 3\)</span>. Of the <span class="math notranslate nohighlight">\(11\)</span> values in the data, five are less than the median, and five are greater than the median.</p>
 <hr class="docutils" />
 <section id="example-2-2-1">
 <h3>Example 2.2.1<a class="headerlink" href="#example-2-2-1" title="Link to this heading">#</a></h3>
@@ -550,7 +553,10 @@ document.write(`
 <p>All exam scores from a Calculus class are shown below. Find the mean score and the median score.</p>
 <center>
     42, 24, 35, 31.5, 32.5, 32, 48.5, 35.5, 38, 40, 20.5, 37, 34, 41.5, 43, 49, 48, 28, 35, 48.5, 22, 35.5, 44.5, 39, 21.5, 34.5, 40
-</center><div class="cell docutils container">
+</center>
+<section id="id1">
+<h4>Solution<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">42</span><span class="p">,</span><span class="w"> </span><span class="m">24</span><span class="p">,</span><span class="w"> </span><span class="m">35</span><span class="p">,</span><span class="w"> </span><span class="m">31.5</span><span class="p">,</span><span class="w"> </span><span class="m">32.5</span><span class="p">,</span><span class="w"> </span><span class="m">32</span><span class="p">,</span><span class="w"> </span><span class="m">48.5</span><span class="p">,</span><span class="w"> </span><span class="m">35.5</span><span class="p">,</span><span class="w"> </span><span class="m">38</span><span class="p">,</span><span class="w"> </span><span class="m">40</span><span class="p">,</span><span class="w"> </span><span class="m">20.5</span><span class="p">,</span><span class="w"> </span><span class="m">37</span><span class="p">,</span><span class="w"> </span><span class="m">34</span><span class="p">,</span><span class="w"> </span><span class="m">41.5</span><span class="p">,</span><span class="w"> </span><span class="m">43</span><span class="p">,</span><span class="w"> </span><span class="m">49</span><span class="p">,</span><span class="w"> </span><span class="m">48</span><span class="p">,</span><span class="w"> </span><span class="m">28</span><span class="p">,</span><span class="w"> </span><span class="m">35</span><span class="p">,</span><span class="w"> </span><span class="m">48.5</span><span class="p">,</span><span class="w"> </span><span class="m">22</span><span class="p">,</span><span class="w"> </span><span class="m">35.5</span><span class="p">,</span><span class="w"> </span><span class="m">44.5</span><span class="p">,</span><span class="w"> </span><span class="m">39</span><span class="p">,</span><span class="w"> </span><span class="m">21.5</span><span class="p">,</span><span class="w"> </span><span class="m">34.5</span><span class="p">,</span><span class="w"> </span><span class="m">40</span><span class="p">)</span>
 
@@ -570,15 +576,16 @@ document.write(`
 <div class="output text_html">36.3148148148148</div><div class="output text_html"><strong>50%:</strong> 35.5</div></div>
 </div>
 <p>So the mean score is about <span class="math notranslate nohighlight">\(\mu = 36.3148\)</span> points and the median is <span class="math notranslate nohighlight">\(M = 35.5\)</span> points.</p>
-<p>(We use <span class="math notranslate nohighlight">\(\mu\)</span> instead of <span class="math notranslate nohighlight">\(\bar{x}\)</span> because we are dealing with the whole <em>population</em> of exam scores, not a <em>sample</em> of the class exam scores.</p>
+<p>(We use <span class="math notranslate nohighlight">\(\mu\)</span> instead of <span class="math notranslate nohighlight">\(\bar{x}\)</span> because we are dealing with the whole <em>population</em> of exam scores, not a <em>sample</em> of the class exam scores.)</p>
+</section>
 </section>
 <hr class="docutils" />
 <section id="example-2-2-3">
 <h3>Example 2.2.3<a class="headerlink" href="#example-2-2-3" title="Link to this heading">#</a></h3>
 <p>Suppose that we sample 50 people in one city. One person earns $5,000,000 per year and the other 49 each earn $30,000. Find the mean and the median of the data. Which is the better measure of the “center,” the mean or the median?</p>
-<section id="id1">
-<h4>Solution<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
-<p>The data in this example includes lots of large numbers. We could calculate the mean and median of the data the same way we have in the previous examples, but it would take a long time to list out all 50 numbers. Instead, we can take advantage of the fact that many of the values are repeated to perform the calcualtions more quickly.</p>
+<section id="id2">
+<h4>Solution<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<p>The data in this example includes lots of large numbers. We could calculate the mean and median of the data the same way we have in the previous examples, but it would take a long time to list out all 50 numbers. Instead, we can take advantage of the fact that many of the values are repeated to perform the calculations more quickly.</p>
 <p>Since there is one person who earns $5,000,000 per year and 49 people who earn $30,000 per year, we calculate the mean as follows:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -675,9 +682,12 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-2">Example 2.2.2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-3">Example 2.2.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-2">Example 2.2.2</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-2-2-3">Example 2.2.3</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution</a></li>
 </ul>
 </li>
 </ul>

@@ -388,7 +388,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1">Part 1</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2">Part 2</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3">Step 3</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3">Part 3</a></li>
 </ul>
 </li>
 </ul>
@@ -575,7 +575,7 @@ Coefficients:
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">65</span><span class="p">,</span><span class="w"> </span><span class="m">67</span><span class="p">,</span><span class="w"> </span><span class="m">71</span><span class="p">,</span><span class="w"> </span><span class="m">71</span><span class="p">,</span><span class="w"> </span><span class="m">66</span><span class="p">,</span><span class="w"> </span><span class="m">75</span><span class="p">,</span><span class="w"> </span><span class="m">67</span><span class="p">,</span><span class="w"> </span><span class="m">70</span><span class="p">,</span><span class="w"> </span><span class="m">71</span><span class="p">,</span><span class="w"> </span><span class="m">69</span><span class="p">,</span><span class="w"> </span><span class="m">69</span><span class="p">)</span>
-<span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">175</span><span class="p">,</span><span class="w"> </span><span class="m">133</span><span class="p">,</span><span class="w"> </span><span class="m">185</span><span class="p">,</span><span class="w"> </span><span class="m">163</span><span class="p">,</span><span class="w"> </span><span class="m">125</span><span class="p">,</span><span class="w"> </span><span class="m">198</span><span class="p">,</span><span class="w"> </span><span class="m">153</span><span class="p">,</span><span class="w"> </span><span class="m">163</span><span class="p">,</span><span class="w"> </span><span class="m">159</span><span class="p">,</span><span class="w"> </span><span class="m">151</span><span class="p">,</span><span class="w"> </span><span class="m">159</span><span class="p">)</span>
+<span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">175</span><span class="p">,</span><span class="w"> </span><span class="m">133</span><span class="p">,</span><span class="w"> </span><span class="m">185</span><span class="p">,</span><span class="w"> </span><span class="m">163</span><span class="p">,</span><span class="w"> </span><span class="m">126</span><span class="p">,</span><span class="w"> </span><span class="m">198</span><span class="p">,</span><span class="w"> </span><span class="m">153</span><span class="p">,</span><span class="w"> </span><span class="m">163</span><span class="p">,</span><span class="w"> </span><span class="m">159</span><span class="p">,</span><span class="w"> </span><span class="m">151</span><span class="p">,</span><span class="w"> </span><span class="m">159</span><span class="p">)</span>
 
 <span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="o">~</span><span class="n">x</span><span class="p">)</span>
 </pre></div>
@@ -587,14 +587,14 @@ lm(formula = y ~ x)
 
 Coefficients:
 (Intercept)            x  
-   -176.301        4.866  
+   -173.513        4.827  
 </pre></div>
 </div>
 </div>
 </div>
-<p>The coefficients of the best fit line are <span class="math notranslate nohighlight">\(a = -176.301\)</span> and <span class="math notranslate nohighlight">\(b = 4.866\)</span>. So the best fit line is</p>
+<p>The coefficients of the best fit line are <span class="math notranslate nohighlight">\(a = -173.513\)</span> and <span class="math notranslate nohighlight">\(b = 4.827\)</span>. So the best fit line is</p>
 <div class="math notranslate nohighlight">
-\[ y= -176.301 + 4.866x. \]</div>
+\[ y= -173.513 + 4.827x. \]</div>
 </section>
 <section id="part-2">
 <h5>Part 2<a class="headerlink" href="#part-2" title="Link to this heading">#</a></h5>
@@ -604,25 +604,25 @@ Coefficients:
 <span class="nf">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
 
 <span class="c1"># Plot of the best fit line</span>
-<span class="nf">abline</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">-176.301</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.866</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">-173.513</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.827</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 <figure class="align-default" id="regline2">
-<a class="reference internal image-reference" href="../_images/regline2.png"><img alt="The scatter plot of the data above together with the line of best fit y = -176.301 + 4.866x." src="../_images/regline2.png" style="width: 50%;" />
+<a class="reference internal image-reference" href="../_images/regline2.png"><img alt="The scatter plot of the data above together with the line of best fit y = -173.513 + 4.827x." src="../_images/regline2.png" style="width: 50%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 8.3.2 </span><span class="caption-text">The scatter plot of the data above together with the line of best fit <span class="math notranslate nohighlight">\(y = -176.301 + 4.866x\)</span>.</span><a class="headerlink" href="#regline2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 8.3.2 </span><span class="caption-text">The scatter plot of the data above together with the line of best fit <span class="math notranslate nohighlight">\(y = -173.513 + 4.827x\)</span>.</span><a class="headerlink" href="#regline2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
-<section id="step-3">
-<h5>Step 3<a class="headerlink" href="#step-3" title="Link to this heading">#</a></h5>
+<section id="part-3">
+<h5>Part 3<a class="headerlink" href="#part-3" title="Link to this heading">#</a></h5>
 <p>If the third exam score is <span class="math notranslate nohighlight">\(73\)</span>, we can predict the final exam score by plugging <span class="math notranslate nohighlight">\(x = 73\)</span> into the equation for the best fit line:</p>
 <div class="math notranslate nohighlight">
-\[ y = -176.301 + 4.866(73) = 178.917. \]</div>
-<p>So if a student scores <span class="math notranslate nohighlight">\(73\)</span> out of <span class="math notranslate nohighlight">\(80\)</span> points on the third exam, we predict that they would score about <span class="math notranslate nohighlight">\(178.917\)</span> out of <span class="math notranslate nohighlight">\(200\)</span> points on their final exam.</p>
+\[ y = -173.513 + 4.827(73) = 178.858. \]</div>
+<p>So if a student scores <span class="math notranslate nohighlight">\(73\)</span> out of <span class="math notranslate nohighlight">\(80\)</span> points on the third exam, we predict that they would score about <span class="math notranslate nohighlight">\(178.858\)</span> out of <span class="math notranslate nohighlight">\(200\)</span> points on their final exam.</p>
 </section>
 </section>
 </section>
@@ -699,7 +699,7 @@ Coefficients:
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1">Part 1</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2">Part 2</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3">Step 3</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3">Part 3</a></li>
 </ul>
 </li>
 </ul>
