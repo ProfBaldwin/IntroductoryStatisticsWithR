@@ -1,9 +1,419 @@
-<script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
-<script>sagecell.makeSagecell({
-    inputLocation: ".sage",
-    languages: ["r"]
-});</script>
-
-<div class="sage">
-  <script type="text/x-sage"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R Environment</title>
+<!-- Runs R in the browser with WebR. The file name is left over from the older SageCell version; keep it, because existing links use it. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+  body { margin: 0; padding: 8px; background: #ffffff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wr-box { max-width: 960px; margin: 0 auto; }
+  .wr-box .wr-bartitle { margin: 0; }
+  .wr-box .wr-code { box-sizing: border-box; width: 100%; font-family: monospace; }
+  .wr-box .wr-run { font: inherit; }
+  .CodeMirror { box-sizing: border-box; color: #1b1b1b; background: #ffffff; height: auto; font-size: 0.875rem; line-height: 1.5; }
+  .CodeMirror .CodeMirror-lines { padding: 0.25em 0; }
+  .CodeMirror .CodeMirror-scroll { min-height: 3.5em; max-height: 15.5em; }
+  .wr-box { box-sizing: border-box; padding: 8px; background: #eeeeee; border: 1px solid #c4c4c4; color: #1b1b1b; }
+  .wr-box .wr-bar { display: flex; align-items: center; justify-content: space-between; margin: -8px -8px 8px -8px; padding: 4px 8px; background: #d9d9d9; border-bottom: 1px solid #c4c4c4; }
+  .wr-box .wr-bartitle { font-size: 0.875rem; font-weight: bold; color: #1b1b1b; }
+  .wr-box .wr-srtext { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .wr-box .wr-label { margin: 0 0 4px 0; font-size: 0.875rem; font-weight: bold; color: #1b1b1b; }
+  .wr-box .wr-row { display: flex; flex-wrap: wrap; align-items: center; margin: 15px 0 0 0; }
+  .wr-box .wr-run { margin: 0 12px 0 0; padding: 8px 24px; }
+  .wr-box .wr-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .wr-box .wr-outwrap { margin: 15px 0 0 0; }
+  .wr-box .wr-frame { position: relative; }
+  .wr-box .wr-out { box-sizing: border-box; background: #eeeeee; color: #1b1b1b; border: 2px solid #767676; padding: 6px 8px; min-height: 40px; max-height: 500px; overflow: auto; }
+  .wr-box .wr-out img { display: block; margin: 8px 0 0 0; width: 100%; max-width: 600px; height: auto; }
+  .wr-box .wr-shade { position: absolute; left: 2px; height: 16px; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) { .wr-box .wr-shade { transition: none; } }
+  .wr-box .wr-shade-top { top: 2px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0)); }
+  .wr-box .wr-shade-bottom { bottom: 2px; background: linear-gradient(to top, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0)); }
+  .wr-box .wr-out pre { background: transparent; color: inherit; border: 0; margin: 0; padding: 0; }
+  .CodeMirror .CodeMirror-activeline-background { background: #e8f2ff; }
+  .CodeMirror .CodeMirror-gutters { background: #fbfbfb; border-right: 1px solid #767676; }
+  .CodeMirror .CodeMirror-linenumber { color: #595959; }
+  .CodeMirror .CodeMirror-placeholder { color: #595959; font-style: italic; }
+  .CodeMirror .CodeMirror-cursor { border-left: 2px solid #000000; }
+  .CodeMirror.CodeMirror-focused { outline: 2px solid Highlight; outline: -webkit-focus-ring-color auto 1px; }
+  .CodeMirror .CodeMirror-matchingbracket { color: #064d22 !important; background: #cdeed8; font-weight: bold; }
+  .CodeMirror .CodeMirror-nonmatchingbracket { color: #a31515 !important; background: #ffd9d9; font-weight: bold; }
+  .cm-s-default .cm-keyword { color: #6a1b9a; }
+  .cm-s-default .cm-atom { color: #1a237e; }
+  .cm-s-default .cm-number { color: #0b5a2a; }
+  .cm-s-default .cm-string { color: #a31515; }
+  .cm-s-default .cm-string-2 { color: #005a6e; }
+  .cm-s-default .cm-comment { color: #7a4a00; font-style: italic; }
+  .cm-s-default .cm-def { color: #0033a0; }
+  .cm-s-default .cm-variable-2 { color: #00478f; }
+  .cm-s-default .cm-variable-3 { color: #00633a; }
+  .cm-s-default .cm-builtin { color: #4a148c; }
+  .cm-s-default .cm-meta { color: #4d4d4d; }
+  .cm-s-default .cm-qualifier { color: #4d4d4d; }
+  .cm-s-default .cm-bracket { color: #333333; }
+  .cm-s-default .cm-error { color: #b00020; }
+  @media (forced-colors: active) { .CodeMirror .CodeMirror-matchingbracket { text-decoration: underline; text-decoration-skip-ink: none; } .CodeMirror .CodeMirror-nonmatchingbracket { text-decoration: underline wavy; text-decoration-skip-ink: none; } }
+</style>
+</head>
+<body>
+<main class="wr-box">
+<div class="wr-bar"><h1 class="wr-bartitle">R Environment<span class="wr-star" style="display: none;" title="The code has changed since the last run, so the output may not match."><span aria-hidden="true">*</span><span class="wr-srtext"> (the code has changed since the last run, so the output may not match)</span></span></h1></div>
+<div class="wr-label">Your R Code</div>
+<textarea class="wr-code" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your R code. Press Control plus Enter to run the code."></textarea>
+<div class="wr-row">
+<button type="button" class="wr-run" disabled>Loading...</button>
 </div>
+<div class="wr-outwrap" style="display: none;">
+<div class="wr-label">R Output</div>
+<div class="wr-frame">
+<div class="wr-out" role="region" aria-label="R Output"></div>
+<div class="wr-shade wr-shade-top"></div>
+<div class="wr-shade wr-shade-bottom"></div>
+</div>
+</div>
+<div class="wr-sr" role="status" aria-live="polite"></div>
+<noscript>This page needs JavaScript to run R.</noscript>
+</main>
+
+<script>
+(function () {
+  var WEBR_URL = 'https://webr.r-wasm.org/v0.6.0/webr.mjs';
+  var CM_URL = 'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/';
+  var NL = '\n';
+  var GFX = { width: 480, height: 360 };
+  var box = document.querySelector('.wr-box');
+  var code = box.querySelector('.wr-code');
+  var out = box.querySelector('.wr-out');
+  var btn = box.querySelector('.wr-run');
+  var status = box.querySelector('.wr-sr');
+  var star = box.querySelector('.wr-star');
+  var outwrap = box.querySelector('.wr-outwrap');
+  var shadeTop = box.querySelector('.wr-shade-top');
+  var shadeBottom = box.querySelector('.wr-shade-bottom');
+  var statusTimer = null;
+  var cm = null;          // the CodeMirror editor, once it loads
+  var webR = null;
+  var shelter = null;     // set only when R is ready
+  var webrError = null;
+  var running = false;
+  var runId = 0;
+  var lastRun = null;     // the code that made the current output
+
+  // ---- Starting R ----
+  function startR() {
+    webrError = null;
+    return import(WEBR_URL).then(function (mod) {
+      webR = new mod.WebR();
+      return webR.init();
+    }).then(function () {
+      return new webR.Shelter();
+    }).then(function (sh) {
+      shelter = sh;
+    }).catch(function (e) {
+      webrError = String(e);
+      console.log('WebR failed to load: ' + e);
+    });
+  }
+  function restartR() {
+    try { webR.close(); } catch (e) { console.log('WebR close: ' + e); }
+    webR = null;
+    shelter = null;
+    return startR();
+  }
+
+  // ---- Messages and output ----
+  function say(msg) {
+    clearTimeout(statusTimer);
+    status.textContent = '';
+    statusTimer = setTimeout(function () { status.textContent = msg; }, 60);
+  }
+  function countWord(n, word) {
+    return n + ' ' + word + (n === 1 ? '' : 's');
+  }
+  function updateCue() {
+    var over = out.scrollHeight > out.clientHeight + 1;
+    var above = false;
+    var below = false;
+    if (over) {
+      above = out.scrollTop > 1;
+      below = out.scrollHeight - out.scrollTop - out.clientHeight > 1;
+    }
+    var right = (out.offsetWidth - out.clientWidth - 2) + 'px';
+    var bottom = (out.offsetHeight - out.clientHeight - 2) + 'px';
+    shadeTop.style.right = right;
+    shadeBottom.style.right = right;
+    shadeBottom.style.bottom = bottom;
+    shadeTop.style.opacity = above ? '1' : '0';
+    shadeBottom.style.opacity = below ? '1' : '0';
+    if (over) { out.setAttribute('tabindex', '0'); } else { out.removeAttribute('tabindex'); }
+  }
+  function scrollToEnd() {
+    out.scrollTop = out.scrollHeight;
+    updateCue();
+  }
+  function showHtml(html) {
+    out.innerHTML = html;
+    Array.prototype.forEach.call(out.querySelectorAll('img'), function (im) {
+      im.addEventListener('load', scrollToEnd);
+    });
+    scrollToEnd();
+  }
+  function showMessage(lines) {
+    out.textContent = '';
+    lines.forEach(function (line) {
+      var d = document.createElement('div');
+      d.textContent = line;
+      out.appendChild(d);
+    });
+    outwrap.style.display = 'block';
+    out.scrollTop = 0;
+    updateCue();
+  }
+  function textBlock(text) {
+    var wrap = document.createElement('div');
+    var pre = document.createElement('pre');
+    pre.textContent = text;
+    wrap.appendChild(pre);
+    return wrap;
+  }
+  function getCode() {
+    return cm ? cm.getValue() : code.value;
+  }
+  function updateStar() {
+    var stale = lastRun !== null && lastRun !== getCode();
+    star.style.display = stale ? 'inline' : 'none';
+  }
+  out.addEventListener('scroll', updateCue);
+  window.addEventListener('resize', updateCue);
+  code.addEventListener('input', updateStar);
+
+  // ---- Running code ----
+  // This R code runs the student's code from a file. It shows the value of the
+  // last line (even when it is an assignment), then any warnings or error.
+  var SRCFILE = '/tmp/wr_src.R';
+  var WRAP = [
+    'local({',
+    '  nl = intToUtf8(10)',
+    '  src = paste(readLines("' + SRCFILE + '", encoding = "UTF-8", warn = FALSE), collapse = nl)',
+    '  g = globalenv()',
+    '  warns = character(0)',
+    '  skip = c("eval", "parse", "withVisible", "doTryCatch", "tryCatch", "withCallingHandlers", "local", "run")',
+    '  cl_text = function(cl) {',
+    '    if (!is.call(cl)) return("")',
+    '    fn = cl[[1]]',
+    '    if (is.name(fn)) {',
+    '      if (as.character(fn) %in% skip) return("")',
+    '    }',
+    '    deparse(cl)[1]',
+    '  }',
+    '  show_value = function(v) {',
+    '    if (isS4(v)) methods::show(v) else print(v)',
+    '  }',
+    '  run = function() {',
+    '    exprs = parse(text = src, keep.source = TRUE)',
+    '    n = length(exprs)',
+    '    if (n == 0) return(invisible(NULL))',
+    '    if (n > 1) {',
+    '      for (i in seq_len(n - 1)) eval(exprs[[i]], g)',
+    '    }',
+    '    last = exprs[[n]]',
+    '    res = withVisible(eval(last, g))',
+    '    show_it = res[["visible"]]',
+    '    if (!show_it) {',
+    '      if (is.call(last)) {',
+    '        fn = last[[1]]',
+    '        if (is.name(fn)) {',
+    '          if (as.character(fn) %in% c("=", "<-", "<<-", "assign", "delayedAssign", "makeActiveBinding")) show_it = TRUE',
+    '        }',
+    '      }',
+    '    }',
+    '    if (show_it) show_value(res[["value"]])',
+    '    invisible(NULL)',
+    '  }',
+    '  tryCatch(',
+    '    withCallingHandlers(run(), message = function(m) {',
+    '      cat(conditionMessage(m))',
+    '      invokeRestart("muffleMessage")',
+    '    }, warning = function(w) {',
+    '      ct = cl_text(conditionCall(w))',
+    '      warns = c(warns, if (ct == "") conditionMessage(w) else paste0("In ", ct, " : ", conditionMessage(w)))',
+    '      assign("warns", warns, envir = parent.env(environment()))',
+    '      invokeRestart("muffleWarning")',
+    '    }),',
+    '    error = function(e) {',
+    '      ct = cl_text(conditionCall(e))',
+    '      if (ct == "") cat("Error: ", conditionMessage(e), nl, sep = "") else cat("Error in ", ct, " : ", conditionMessage(e), nl, sep = "")',
+    '    }',
+    '  )',
+    '  if (length(warns) == 1) cat("Warning message:", nl, warns, nl, sep = "")',
+    '  if (length(warns) > 1) cat("Warning messages:", nl, paste0(seq_along(warns), ": ", warns, collapse = nl), nl, sep = "")',
+    '  invisible(NULL)',
+    '})'
+  ].join(NL);
+  function runNow() {
+    var ran = getCode();
+    runId = runId + 1;
+    var myId = runId;
+    running = true;
+    outwrap.style.display = 'block';
+    out.textContent = 'Running...';
+    updateCue();
+    say('Running your code.');
+    webR.FS.writeFile(SRCFILE, new TextEncoder().encode(ran))
+      .then(function () {
+        return shelter.captureR(WRAP, { captureGraphics: GFX });
+      })
+      .then(function (res) {
+        if (myId !== runId) { return; }
+        running = false;
+        var parts = [];
+        res.output.forEach(function (o) {
+          if (typeof o.data === 'string') { parts.push(o.data); }
+        });
+        var text = parts.join(NL);
+        var wrap = textBlock(text);
+        var images = res.images ? res.images : [];
+        images.forEach(function (bmp, idx) {
+          var c = document.createElement('canvas');
+          c.width = bmp.width;
+          c.height = bmp.height;
+          c.getContext('2d').drawImage(bmp, 0, 0);
+          var im = document.createElement('img');
+          im.width = bmp.width;
+          im.height = bmp.height;
+          im.alt = 'Plot ' + (idx + 1) + ' of ' + images.length + ' made by your code. No text description is available.';
+          im.src = c.toDataURL('image/png');
+          wrap.appendChild(im);
+        });
+        showHtml(wrap.innerHTML);
+        var lines = text === '' ? 0 : text.split(NL).length;
+        var done = 'Finished. ' + countWord(lines, 'line') + ' of output';
+        if (images.length > 0) { done = done + ' and ' + countWord(images.length, 'plot'); }
+        say(done + '.');
+        lastRun = ran;
+        updateStar();
+      })
+      .catch(function (e) {
+        if (myId !== runId) { return; }
+        running = false;
+        var wrap = textBlock('R error: ' + e);
+        showHtml(wrap.innerHTML);
+        say('R reported an error. See the message in the output box.');
+        lastRun = ran;
+        updateStar();
+      });
+  }
+  // R cannot be interrupted here, so a new run during a long one restarts R.
+  function restartThenRun() {
+    runId = runId + 1;
+    running = false;
+    btn.disabled = true;
+    btn.textContent = 'Restarting...';
+    out.textContent = '';
+    outwrap.style.display = 'block';
+    updateCue();
+    say('Stopping the previous run and restarting R.');
+    restartR().then(function () {
+      if (shelter) {
+        btn.disabled = false;
+        btn.textContent = 'Evaluate';
+        runNow();
+      } else {
+        markFailed();
+      }
+    });
+  }
+  function evaluate() {
+    if (running) {
+      restartThenRun();
+      return;
+    }
+    if (!shelter) {
+      showMessage(['R is not ready yet. Please wait until the button says Evaluate.']);
+      say('R is not ready yet.');
+      return;
+    }
+    runNow();
+  }
+  function markReady() {
+    btn.disabled = false;
+    btn.textContent = 'Evaluate';
+    say('R is ready. You can now evaluate your code.');
+  }
+  function markFailed() {
+    btn.disabled = true;
+    btn.textContent = 'R failed to load';
+    showMessage([
+      'R could not be loaded, so your code cannot run right now.',
+      'Try reloading the page. If reloading does not help, try another browser (Chrome, Edge, Firefox, or Safari) or another network, and let your instructor know.',
+      'Technical detail: ' + webrError
+    ]);
+    say('R could not be loaded. See the message in the output box.');
+  }
+  btn.addEventListener('click', function (ev) {
+    evaluate();
+    if (ev.detail > 0) { btn.blur(); }
+  });
+  code.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
+      ev.preventDefault();
+      evaluate();
+    }
+  });
+
+  // ---- Code editor (the plain text box still works if this fails to load) ----
+  function loadScript(file) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = CM_URL + file;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error(file)); };
+      document.head.appendChild(s);
+    });
+  }
+  [
+    'codemirror.min.js',
+    'mode/r/r.min.js',
+    'addon/edit/matchbrackets.min.js',
+    'addon/selection/active-line.min.js',
+    'addon/display/placeholder.min.js'
+  ].reduce(function (p, file) {
+    return p.then(function () { return loadScript(file); });
+  }, Promise.resolve()).then(function () {
+    cm = window.CodeMirror.fromTextArea(code, {
+      lineNumbers: true,
+      mode: 'r',
+      indentUnit: 2,
+      tabSize: 2,
+      indentWithTabs: false,
+      lineWrapping: false,
+      viewportMargin: Infinity,
+      matchBrackets: true,
+      styleActiveLine: true,
+      inputStyle: 'contenteditable',
+      spellcheck: false,
+      autocorrect: false,
+      autocapitalize: false,
+      placeholder: 'Type your R code here, then click Evaluate.',
+      extraKeys: { Tab: false, 'Shift-Tab': false, 'Ctrl-Enter': evaluate, 'Cmd-Enter': evaluate }
+    });
+    cm.setSize('100%', 'auto');
+    cm.getWrapperElement().style.border = '1px solid #767676';
+    var field = cm.getInputField();
+    field.setAttribute('aria-label', code.getAttribute('aria-label'));
+    field.setAttribute('role', 'textbox');
+    field.setAttribute('aria-multiline', 'true');
+    cm.on('change', updateStar);
+  }).catch(function (e) {
+    console.log('Editor failed, using plain box: ' + e);
+  });
+
+  startR().then(function () {
+    if (shelter) { markReady(); } else { markFailed(); }
+  });
+})();
+</script>
+</body>
+</html>
